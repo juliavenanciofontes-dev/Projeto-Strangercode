@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -61,19 +62,16 @@
 
 
                 <h2>
-                    A Porta do Laboratório
+                    O Desafio do Fliperama
                 </h2>
 
 
                 <p>
-Hawkins, 1983.
-
-Onze encontrou uma porta misteriosa
-no Laboratório Nacional.
-
-Para descobrir se ela pode entrar,
-você precisa criar um sistema
-de decisão usando condições.
+                    Hawkins, 1983. Mike e Dustin estão no
+                    Palace Arcade disputando uma competição
+                    de videogame. Os dois querem descobrir
+                    quem conseguiu alcançar a pontuação
+                    necessária para vencer o desafio.
                 </p>
 
 
@@ -82,34 +80,16 @@ de decisão usando condições.
                 </h3>
 
 
-                <ul id="tarefas">
-
-                    <li>
-                        Pergunte o nível de acesso
-                        do jogador.
-                    </li>
-
-                    <li>
-                        Use parseInt() para transformar
-                        a resposta em número.
-                    </li>
-
-                    <li>
-                        Use if para verificar
-                        o nível de acesso.
-                    </li>
-
-                    <li>
-                        Use else caso o jogador
-                        não tenha acesso.
-                    </li>
-
-                    <li>
-                        Mostre uma mensagem
-                        usando document.write().
-                    </li>
-
-                </ul>
+                <p>
+                    Crie um programa que solicite a pontuação
+                    alcançada pelo jogador durante a partida.
+                    O programa deverá verificar se ele conseguiu
+                    atingir pelo menos 1.000 pontos. Caso tenha
+                    alcançado essa pontuação, deverá exibir uma
+                    mensagem informando que venceu o desafio.
+                    Caso contrário, deverá informar que precisa
+                    jogar novamente.
+                </p>
 
 
                 <div class="botoes-missao">
@@ -137,27 +117,14 @@ de decisão usando condições.
                     class="caixa-ajuda escondida"
                 >
 
-Você pode perguntar o nível assim:
+Para registrar a pontuação, você pode utilizar:
 
-let nivel = parseInt(
-    prompt("Digite seu nível")
+let pontuacao = parseInt(
+    prompt("Digite sua pontuação")
 );
 
-Depois:
-
-if (nivel >= 5) {
-
-    document.write(
-        "Acesso permitido!"
-    );
-
-} else {
-
-    document.write(
-        "Acesso negado!"
-    );
-
-}
+Lembre-se de que o jogador precisa alcançar
+1.000 pontos para vencer o desafio!
 
                 </div>
 
@@ -167,23 +134,20 @@ if (nivel >= 5) {
                     class="caixa-ajuda escondida"
                 >
 
-let nivel = parseInt(
-    prompt(
-        "Digite seu nível de acesso"
-    )
+let pontuacao = parseInt(
+    prompt("Digite sua pontuação")
 );
 
-
-if (nivel >= 5) {
+if (pontuacao >= 1000) {
 
     document.write(
-        "Acesso permitido!"
+        "Parabéns! Você venceu o desafio!"
     );
 
 } else {
 
     document.write(
-        "Acesso negado!"
+        "Você precisa jogar novamente!"
     );
 
 }
@@ -270,8 +234,11 @@ if (nivel >= 5) {
     </section>
 
 
-    <script src="../js/progresso.js"></script>
-    <script src="../js/fase2.js"></script>
+<script src="../js/progresso.js"></script>
+<script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
+<script src="../js/executor.js"></script>
+<script src="../js/validador2.js"></script>
+<script src="../js/fase2.js"></script>
 
 </body>
 

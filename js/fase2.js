@@ -123,7 +123,8 @@ function rodarCodigo() {
 
 
 
-function verificarCodigo() {
+
+async function verificarCodigo() {
 
     const codigo = document
         .getElementById("codigo")
@@ -132,43 +133,98 @@ function verificarCodigo() {
     const mensagem = document
         .getElementById("mensagem");
 
-    // 1. Remover comentários do código
-    const codigoLimpo = codigo
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        .replace(/\/\/.*$/gm, "")
-        .toLowerCase();
+    const validacao = analisarFase2(codigo);
 
-    let erros = [];
+    let erros = [...validacao.erros];
 
-    // 2. Verificar os comandos necessários
-    if (!/\bprompt\s*\(/.test(codigoLimpo)) {
-        erros.push("Use prompt() para perguntar a senha.");
-    }
+    if (validacao.sucesso) {
 
-    if (!/\bif\s*\(/.test(codigoLimpo)) {
-        erros.push("Use uma estrutura if.");
-    }
+        const testeVitoria = await executarCodigo(
+            codigo,
+            ["1200"]
+        );
 
-    if (!/\belse\b/.test(codigoLimpo)) {
-        erros.push("Use else para a senha incorreta.");
-    }
+        const testeDerrota = await executarCodigo(
+            codigo,
+            ["800"]
+        );
 
-    if (!/\bdocument\s*\.\s*write\s*\(/.test(codigoLimpo)) {
-        erros.push("Use document.write() para mostrar o resultado.");
-    }
+        if (!testeVitoria.sucesso || !testeDerrota.sucesso) {
 
-    // 3. Verificar se o código possui erros de sintaxe
-    if (erros.length === 0) {
+            erros.push("Não foi possível executar seu programa corretamente.");
 
-        try {
-            new Function(codigo);
-
-        } catch (erro) {
-            erros.push("Seu código possui um erro de sintaxe.");
         }
+
+        if (
+            testeVitoria.sucesso &&
+            testeVitoria.resultado.trim() === ""
+        ) {
+
+            erros.push("Seu programa precisa apresentar uma mensagem de vitória.");
+
+        }
+
+        if (
+            testeDerrota.sucesso &&
+            testeDerrota.resultado.trim() === ""
+        ) {
+
+            erros.push("Seu programa precisa apresentar uma mensagem de derrota.");
+
+        }
+
+        if (testeVitoria.sucesso && testeDerrota.sucesso) {
+
+            const normalizar = texto => texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+            const saidaVitoria = normalizar(testeVitoria.resultado);
+            const saidaDerrota = normalizar(testeDerrota.resultado);
+
+            const termosVitoria = [
+                "venceu",
+                "vitoria",
+                "ganhou",
+                "parabens",
+                "conseguiu",
+                "sucesso"
+            ];
+
+            const termosDerrota = [
+                "perdeu",
+                "derrota",
+                "jogar novamente",
+                "tente novamente",
+                "tentar novamente",
+                "nao conseguiu",
+                "nao atingiu",
+                "pontuacao insuficiente"
+            ];
+
+            const indicaVitoria = texto =>
+                termosVitoria.some(termo => texto.includes(termo));
+
+            const indicaDerrota = texto =>
+                termosDerrota.some(termo => texto.includes(termo));
+
+            if (!indicaVitoria(saidaVitoria)) {
+
+                erros.push("Com 1.000 pontos ou mais, a mensagem deve indicar que o jogador venceu o desafio.");
+
+            }
+
+            if (!indicaDerrota(saidaDerrota)) {
+
+                erros.push("Com menos de 1.000 pontos, a mensagem deve indicar que o jogador precisa tentar novamente.");
+
+            }
+
+        }
+
     }
 
-    // 4. Mostrar o resultado da verificação
     if (erros.length === 0) {
 
         mensagem.className = "mensagem sucesso";
@@ -176,7 +232,7 @@ function verificarCodigo() {
         mensagem.innerHTML =
             "<strong>✓ MISSÃO CONCLUÍDA!</strong>" +
             "<br><br>" +
-            "A porta do laboratório foi aberta!";
+            "Você conseguiu vencer o desafio do fliperama!";
 
         concluirFase(2);
 
@@ -185,7 +241,7 @@ function verificarCodigo() {
         mensagem.className = "mensagem erro";
 
         mensagem.innerHTML = erros.join("<br>");
+
     }
+
 }
-
-
