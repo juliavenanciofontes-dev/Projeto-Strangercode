@@ -121,60 +121,17 @@ function rodarCodigo() {
 }
 
 
-function verificarCodigo() {
+
+async function verificarCodigo() {
 
     const codigo =
         document
         .getElementById("codigo")
-        .value
-        .toLowerCase();
+        .value;
 
 
-    let erros = [];
-
-
-    if (!codigo.includes("function")) {
-
-        erros.push(
-            "Crie uma função usando function."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "calculardano"
-        )
-    ) {
-
-        erros.push(
-            "Crie uma função chamada calcularDano."
-        );
-
-    }
-
-
-    if (!codigo.includes("return")) {
-
-        erros.push(
-            "Use return para devolver o resultado."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "document.write"
-        )
-    ) {
-
-        erros.push(
-            "Mostre o resultado usando document.write()."
-        );
-
-    }
+    const analise =
+        analisarFase3(codigo);
 
 
     const mensagem =
@@ -182,33 +139,77 @@ function verificarCodigo() {
         .getElementById("mensagem");
 
 
-    if (erros.length === 0) {
+    // Verifica a estrutura do código.
 
-        mensagem.className =
-            "mensagem sucesso";
-
-
-        mensagem.innerHTML =
-            "<strong>✓ MISSÃO CONCLUÍDA!</strong>" +
-            "<br><br>" +
-            "O dano foi calculado! O Demogorgon recuou.";
-
-
-        concluirFase(3);
-
-    }
-
-    else {
+    if (!analise.sucesso) {
 
         mensagem.className =
             "mensagem erro";
 
-
         mensagem.innerHTML =
-            erros.join("<br>");
+            analise.erros.join("<br>");
+
+        return;
 
     }
 
+
+    // Acrescenta testes automáticos ao código do aluno.
+
+    const codigoComTestes =
+        codigo +
+        `
+        document.write(
+            "|TESTE1:" +
+            calcularDano(10, 2)
+        );
+
+        document.write(
+            "|TESTE2:" +
+            calcularDano(5, 3)
+        );
+        `;
+
+
+    // Executa os testes.
+
+    const teste =
+        await executarCodigo(
+            codigoComTestes,
+            []
+        );
+
+
+    // Confere se os resultados estão corretos.
+
+    if (
+        !teste.sucesso ||
+        !teste.resultado.includes("|TESTE1:20") ||
+        !teste.resultado.includes("|TESTE2:15")
+    ) {
+
+        mensagem.className =
+            "mensagem erro";
+
+        mensagem.innerHTML =
+            "A estrutura está correta, mas o resultado do cálculo está incorreto.";
+
+        return;
+
+    }
+
+
+    // Conclui a missão.
+
+    mensagem.className =
+        "mensagem sucesso";
+
+    mensagem.innerHTML =
+        "<strong>✓ MISSÃO CONCLUÍDA!</strong>" +
+        "<br><br>" +
+        "O dano foi calculado! O Demogorgon recuou.";
+
+
+    concluirFase(3);
+
 }
-
-
