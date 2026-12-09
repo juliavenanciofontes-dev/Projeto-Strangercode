@@ -107,7 +107,14 @@ function rodarCodigo() {
 // VERIFICAR CÓDIGO
 // ============================================================
 
-function verificarCodigo() {
+
+// ============================================================
+// VERIFICAR CÓDIGO
+// ============================================================
+
+
+
+async function verificarCodigo() {
 
     const codigo =
         document.getElementById("codigo").value;
@@ -115,126 +122,149 @@ function verificarCodigo() {
     const mensagem =
         document.getElementById("mensagem");
 
-    let erros = [];
-
 
     // --------------------------------------------------------
-    // 1. REMOVER COMENTÁRIOS
+    // 1. VERIFICAR SE O CÓDIGO ESTÁ VAZIO
     // --------------------------------------------------------
 
-    const codigoLimpo = codigo
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        .replace(/\/\/.*$/gm, "")
-        .trim();
+    if (codigo.trim() === "") {
 
-
-    // --------------------------------------------------------
-    // 2. VERIFICAR SE O CÓDIGO ESTÁ VAZIO
-    // --------------------------------------------------------
-
-    if (codigoLimpo === "") {
-
-        erros.push(
-            "Escreva o código da batalha antes de verificar."
-        );
-
-    }
-
-
-    // --------------------------------------------------------
-    // 3. VERIFICAR A ESTRUTURA DA BATALHA
-    // --------------------------------------------------------
-
-    if (!/\bwhile\s*\(/.test(codigoLimpo)) {
-
-        erros.push(
-            "Use while() para controlar a batalha."
-        );
-
-    }
-
-    if (!/\bfor\s*\(/.test(codigoLimpo)) {
-
-        erros.push(
-            "Use for() para repetir os ataques."
-        );
-
-    }
-
-    if (!/\bvida\b/.test(codigoLimpo)) {
-
-        erros.push(
-            "Crie uma variável para a vida do inimigo."
-        );
-
-    }
-
-    if (!/\bdano\b/.test(codigoLimpo)) {
-
-        erros.push(
-            "Crie uma variável para representar o dano."
-        );
-
-    }
-
-    if (!/document\s*\.\s*write\s*\(/.test(codigoLimpo)) {
-
-        erros.push(
-            "Use document.write() para mostrar o resultado."
-        );
-
-    }
-
-
-    // --------------------------------------------------------
-    // 4. VERIFICAR ERROS DE SINTAXE
-    // --------------------------------------------------------
-
-    if (erros.length === 0) {
-
-        try {
-
-            new Function(codigo);
-
-        } catch (erro) {
-
-            erros.push(
-                "Seu código possui um erro de sintaxe."
-            );
-
-        }
-
-    }
-
-
-    // --------------------------------------------------------
-    // 5. MOSTRAR RESULTADO
-    // --------------------------------------------------------
-
-    if (erros.length === 0) {
-
-        mensagem.className =
-            "mensagem sucesso";
-
-        mensagem.innerHTML =
-            "<strong>✓ MISSÃO CONCLUÍDA!</strong>" +
-            "<br><br>" +
-            "O Demogorgon foi derrotado!";
-
-        concluirFase(4);
-
-    } else {
-
-        mensagem.className =
-            "mensagem erro";
+        mensagem.className = "mensagem erro";
 
         mensagem.innerHTML =
             "<strong>✗ Ainda não!</strong>" +
             "<br><br>" +
-            erros.join("<br>");
+            "Escreva o código da batalha antes de verificar.";
+
+        return;
 
     }
 
+
+    // --------------------------------------------------------
+    // 2. ANALISAR A ESTRUTURA COM ACORN
+    // --------------------------------------------------------
+
+    const analise = analisarFase4(codigo);
+
+    if (!analise.sucesso) {
+
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            "<strong>✗ Ainda não!</strong>" +
+            "<br><br>" +
+            analise.erros.join("<br>");
+
+        return;
+
+    }
+
+
+    // --------------------------------------------------------
+    // 3. ADICIONAR TESTES AO CÓDIGO
+    // --------------------------------------------------------
+
+    const codigoComTestes =
+        codigo +
+        `
+
+        document.write("|TESTE_DANO:" + dano);
+
+        document.write("|TESTE_VIDA:" + vida);
+
+        `;
+
+
+    // --------------------------------------------------------
+    // 4. EXECUTAR O CÓDIGO
+    // --------------------------------------------------------
+
+    const teste = await executarCodigo(codigoComTestes, []);
+
+    if (!teste.sucesso) {
+
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            "<strong>✗ Ainda não!</strong>" +
+            "<br><br>" +
+            "Não foi possível executar sua batalha. Verifique seu código.";
+
+        return;
+
+    }
+
+
+    // --------------------------------------------------------
+    // 5. CONFERIR O VALOR DO DANO
+    // --------------------------------------------------------
+
+    const danoEncontrado =
+        teste.resultado.match(/\|TESTE_DANO:([^|]*)/);
+
+    const danoCorreto =
+        danoEncontrado &&
+        Number(danoEncontrado[1]) === 20;
+
+
+    // --------------------------------------------------------
+    // 6. CONFERIR A VIDA FINAL
+    // --------------------------------------------------------
+
+    const vidaEncontrada =
+        teste.resultado.match(/\|TESTE_VIDA:([^|]*)/);
+
+    const vidaFinalCorreta =
+        vidaEncontrada &&
+        Number.isFinite(Number(vidaEncontrada[1])) &&
+        Number(vidaEncontrada[1]) <= 0;
+
+
+    // --------------------------------------------------------
+    // 7. CONFERIR AS TRÊS MENSAGENS DOS ATAQUES
+    // --------------------------------------------------------
+
+    const mensagensEncontradas =
+        teste.resultado.match(/Ataque realizado!/g) || [];
+
+    const tresMensagensCorretas =
+        mensagensEncontradas.length === 3;
+
+
+    // --------------------------------------------------------
+    // 8. VERIFICAR SE A BATALHA FOI CONCLUÍDA CORRETAMENTE
+    // --------------------------------------------------------
+
+    if (
+        !danoCorreto ||
+        !vidaFinalCorreta ||
+        !tresMensagensCorretas
+    ) {
+
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            "<strong>✗ Ainda não!</strong>" +
+            "<br><br>" +
+            "A estrutura está correta, mas confira o valor do dano, o resultado da batalha e as três mensagens dos ataques.";
+
+        return;
+
+    }
+
+
+    // --------------------------------------------------------
+    // 9. MISSÃO CONCLUÍDA
+    // --------------------------------------------------------
+
+    mensagem.className = "mensagem sucesso";
+
+    mensagem.innerHTML =
+        "<strong>✓ MISSÃO CONCLUÍDA!</strong>" +
+        "<br><br>" +
+        "O Demogorgon foi derrotado!";
+
+    concluirFase(4);
+
 }
-
-

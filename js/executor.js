@@ -29,15 +29,36 @@ function executarCodigo(codigo, entradas = []) {
 
                 };
 
+
+                // SIMULAR CONSOLE.LOG
+
+                const consoleSimulado = {
+
+                    log: function(...dados) {
+
+                        resultado +=
+                            dados.map(dado => String(dado)).join(" ") +
+                            "<br>";
+
+                    }
+
+                };
+
+
                 try {
 
                     const funcao = new Function(
                         "prompt",
                         "document",
+                        "console",
                         codigo
                     );
 
-                    funcao(promptSimulado, documento);
+                    funcao(
+                        promptSimulado,
+                        documento,
+                        consoleSimulado
+                    );
 
                     self.postMessage({
 

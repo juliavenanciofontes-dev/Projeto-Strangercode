@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -68,12 +69,17 @@
 
                     Você chegou ao coração do Mundo Invertido.
 
-                    Vecna está diante de você e o portal
-                    está prestes a ser aberto.
+                    Vecna está mais poderoso do que nunca,
+                    e a batalha final começou!
+
+                    <br><br>
 
                     Para derrotá-lo, você precisará construir
-                    seu próprio sistema de batalha usando
-                    tudo o que aprendeu.
+                    seu próprio sistema de combate.
+
+                    O jogador deverá escolher a força de cada
+                    ataque, causar danos ao inimigo e acompanhar
+                    o andamento da batalha.
 
                 </p>
 
@@ -84,74 +90,167 @@
                 <ul id="tarefas">
 
                     <li>
-                        Crie variáveis para representar o
-                        jogador e a vida de Vecna.
+                        Prepare o sistema para controlar a vida
+                        de Vecna e registrar os ataques realizados.
                     </li>
 
                     <li>
-                        No HTML, crie um
-                        <code>input</code>
-                        para informar a força do ataque.
+                        Crie uma interface com um campo para
+                        informar a força do ataque, um botão
+                        para atacar e espaços para apresentar
+                        os resultados.
                     </li>
 
                     <li>
-                        Crie um
-                        <code>button</code>
-                        para realizar o ataque e um
-                        <code>p</code>
-                        para mostrar o resultado.
+                        Faça o sistema calcular o dano causado
+                        por cada ataque.
                     </li>
 
                     <li>
-                        Use
-                        <code>document.getElementById()</code>
-                        para acessar os elementos da página.
+                        Atualize a vida de Vecna depois de
+                        cada golpe.
                     </li>
 
                     <li>
-                        Use
-                        <code>.value</code>
-                        para pegar o valor digitado no input
-                        e converta-o para número.
+                        Verifique se Vecna ainda está de pé
+                        ou se foi derrotado.
                     </li>
 
                     <li>
-                        Crie uma função que receba a força
-                        do ataque, calcule o dano e utilize
-                        <code>return</code>.
-                    </li>
-
-                    <li>
-                        A cada ataque, diminua a vida de Vecna
-                        e registre o dano em um vetor.
-                    </li>
-
-                    <li>
-                        Use
-                        <code>if</code>
-                        e
-                        <code>else</code>
-                        para verificar se Vecna foi derrotado.
-                    </li>
-
-                    <li>
-                        Utilize
-                        <code>innerText</code>
-                        ou
-                        <code>innerHTML</code>
-                        para atualizar o resultado na página.
-                    </li>
-
-                    <li>
-                        Use um
-                        <code>for</code>
-                        ou
-                        <code>while</code>
-                        para percorrer o vetor e mostrar
-                        o histórico dos ataques.
+                        Apresente o histórico dos ataques
+                        realizados durante a batalha.
                     </li>
 
                 </ul>
+
+
+                <h3>REGRAS DA BATALHA</h3>
+
+
+                <ul>
+
+                    <li>
+                        Utilize variáveis para controlar
+                        as informações da batalha.
+                    </li>
+
+                    <li>
+                        Utilize uma função com parâmetro
+                        e <code>return</code> para calcular
+                        o dano dos ataques.
+                    </li>
+
+                    <li>
+                        Utilize um vetor para armazenar
+                        os danos causados.
+                    </li>
+
+                    <li>
+                        Utilize estruturas condicionais
+                        para verificar o andamento da batalha.
+                    </li>
+
+                    <li>
+                        Utilize um laço de repetição para
+                        percorrer o histórico dos ataques.
+                    </li>
+
+                    <li>
+                        Utilize os recursos do JavaScript
+                        para acessar e atualizar os elementos
+                        da página.
+                    </li>
+
+                    <li>
+                        Vecna começa a batalha com
+                        <strong>100 pontos de vida</strong>.
+                    </li>
+
+                    <li>
+                        O dano de cada ataque deve ser calculado
+                        multiplicando a força informada pelo
+                        jogador por <strong>2</strong>.
+                    </li>
+
+                    <li>
+                        Não permita ataques com valores vazios,
+                        inválidos ou menores ou iguais a zero.
+                    </li>
+
+                    <li>
+                        A vida de Vecna nunca poderá ficar
+                        abaixo de zero.
+                    </li>
+
+                    <li>
+                        Quando a vida de Vecna chegar a zero,
+                        a batalha deverá ser encerrada e novos
+                        ataques deverão ser impedidos.
+                    </li>
+
+                    <li>
+                        Registre no histórico o dano de cada
+                        ataque válido realizado.
+                    </li>
+
+                </ul>
+
+
+                <h3>ESTRUTURA DA INTERFACE</h3>
+
+
+                <p>
+                    Para que o sistema consiga controlar
+                    a batalha, utilize os seguintes
+                    identificadores nos elementos HTML:
+                </p>
+
+
+                <ul>
+
+                    <li>
+                        <code>forcaAtaque</code>: campo para
+                        informar a força do ataque.
+                    </li>
+
+                    <li>
+                        <code>btnAtacar</code>: botão responsável
+                        por realizar os ataques.
+                    </li>
+
+                    <li>
+                        <code>resultado</code>: elemento que
+                        apresenta as mensagens da batalha.
+                    </li>
+
+                    <li>
+                        <code>vidaVecna</code>: elemento que
+                        mostra a vida atual de Vecna.
+                    </li>
+
+                    <li>
+                        <code>historico</code>: elemento que
+                        apresenta os danos dos ataques realizados.
+                    </li>
+
+                </ul>
+
+
+                <p>
+                    <b>Atenção:</b> escreva os identificadores
+                    exatamente como apresentados acima,
+                    respeitando letras maiúsculas e minúsculas.
+                </p>
+
+
+                <p>
+
+                    <b>Atenção:</b> Vecna não pode continuar
+                    recebendo ataques depois de ser derrotado.
+                    Prepare seu sistema para lidar com essa
+                    situação!
+
+                </p>
 
 
                 <div class="botoes-missao">
@@ -179,48 +278,61 @@
                     class="caixa-ajuda escondida"
                 >
 
-                    Comece pelo HTML!
+                    <p>
+                        <b>Primeira orientação:</b>
+                    </p>
 
-                    Pense nos três elementos que o jogador
-                    precisa: um campo para digitar, um botão
-                    para atacar e um elemento para mostrar
-                    o resultado.
+                    <p>
+                        Não tente construir tudo de uma vez!
+                        Comece preparando os elementos da página
+                        e as variáveis necessárias para controlar
+                        a batalha.
+                    </p>
 
-                    No JavaScript, lembre-se:
 
-                    • document.getElementById() encontra
-                      elementos da página.
+                    <p>
+                        <b>Segunda orientação:</b>
+                    </p>
 
-                    • .value pega o que foi digitado no input.
+                    <p>
+                        Pense em como capturar o valor digitado
+                        pelo jogador, transformá-lo em número
+                        e utilizar uma função para calcular
+                        o dano causado.
+                    </p>
 
-                    • Number() pode converter o valor
-                      para número.
 
-                    • Uma function pode receber a força
-                      do ataque e devolver o dano usando
-                      return.
+                    <p>
+                        <b>Terceira orientação:</b>
+                    </p>
 
-                    • O vetor pode guardar os ataques
-                      realizados.
+                    <p>
+                        Você precisará guardar os danos em
+                        um vetor. Depois, poderá percorrer
+                        esse vetor para construir o histórico
+                        dos ataques.
+                    </p>
 
-                    • if e else podem verificar se Vecna
-                      ainda está vivo.
 
-                    • innerText ou innerHTML podem atualizar
-                      o que aparece na página.
+                    <p>
+                        <b>Uma dica importante:</b>
+                    </p>
 
-                    • for ou while podem percorrer o vetor
-                      e mostrar o histórico dos ataques.
+                    <p>
+                        Os métodos
+                        <code>document.getElementById()</code>,
+                        <code>.value</code>,
+                        <code>Number()</code>,
+                        <code>innerText</code> e
+                        <code>innerHTML</code>
+                        podem ajudar na construção do seu sistema.
+                    </p>
 
-                    Pense neste caminho:
-
-                    Jogador digita → JavaScript pega o valor →
-                    calcula o dano → diminui a vida de Vecna →
-                    registra o ataque → mostra o resultado
-                    na página.
-
-                    Não esqueça: nesta fase, você não precisa
-                    utilizar prompt() para receber o ataque.
+                    <p>
+                        Lembre-se: nesta fase, você não precisa
+                        utilizar <code>prompt()</code> para
+                        receber o ataque.
+                    </p>
 
                 </div>
 
@@ -282,8 +394,9 @@ botaoAtacar.addEventListener(
 
 
         if (
-            forca <= 0 ||
-            inputAtaque.value === ""
+            inputAtaque.value.trim() === "" ||
+            !Number.isFinite(forca) ||
+            forca <= 0
         ) {
 
             resultado.innerText =
@@ -385,10 +498,39 @@ botaoAtacar.addEventListener(
                 </div>
 
 
+                
+                
                 <textarea
                     id="codigo"
                     spellcheck="false"
-                ></textarea>
+                >&lt;!DOCTYPE html&gt;
+                &lt;html lang="pt-BR"&gt;
+
+                &lt;head&gt;
+
+                    &lt;meta charset="UTF-8"&gt;
+
+                    &lt;meta
+                        name="viewport"
+                        content="width=device-width, initial-scale=1.0"
+                    &gt;
+
+                    &lt;title&gt;
+                        Stranger Code - Batalha Final
+                    &lt;/title&gt;
+
+                &lt;/head&gt;
+
+
+                &lt;body&gt;
+
+
+
+                &lt;/body&gt;
+
+                &lt;/html&gt;</textarea>
+
+
 
 
                 <div class="botoes">
@@ -444,6 +586,9 @@ botaoAtacar.addEventListener(
 
 
     <script src="../js/progresso.js"></script>
+    <script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
+    <script src="../js/executor7.js"></script>
+    <script src="../js/validador7.js"></script>
     <script src="../js/fase7.js"></script>
 
 </body>

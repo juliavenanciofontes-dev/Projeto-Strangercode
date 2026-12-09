@@ -42,136 +42,170 @@ function recomecarCodigo() {
 }
 
 
-function rodarCodigo() {
+async function rodarCodigo() {
 
-    const codigo =
-        document
-        .getElementById("codigo")
-        .value;
+    const codigo = document.getElementById("codigo").value;
+
+    const saida = document.getElementById("saida");
+
+    const resultado = await executarCodigo(codigo);
+
+    if (resultado.sucesso) {
+
+        saida.innerHTML =
+            resultado.resultado || "Código executado sem saída.";
+
+    } else {
+
+        saida.innerHTML =
+            "Erro: " + resultado.erro;
+
+    }
+
+}
 
 
-    const saida =
-        document
-        .getElementById("saida");
+async function verificarCodigo() {
+
+    const codigo = document.getElementById("codigo").value;
+
+    const mensagem = document.getElementById("mensagem");
+
+    // --------------------------------------------------
+    // 1. VERIFICAR A ESTRUTURA DO CÓDIGO
+    // --------------------------------------------------
+
+    const analise = analisarFase5(codigo);
+
+    if (!analise.sucesso) {
+
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            analise.erros.join("<br>");
+
+        return;
+
+    }
 
 
-    let resultado = "";
+    // --------------------------------------------------
+    // 2. EXECUTAR O CÓDIGO COM UM TESTE ADICIONAL
+    // --------------------------------------------------
+
+    const codigoComTeste = codigo + `
+
+        document.write(
+            "|TESTE_MOCHILA:" + JSON.stringify(mochila)
+        );
+
+    `;
+
+    const teste = await executarCodigo(codigoComTeste, []);
 
 
-    const writeOriginal =
-        document.write;
+    if (!teste.sucesso) {
 
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            "Seu código possui um erro durante a execução.";
+
+        return;
+
+    }
+
+
+    // --------------------------------------------------
+    // 3. VERIFICAR OS ITENS DA MOCHILA
+    // --------------------------------------------------
+
+    const resultado = teste.resultado;
+
+    const marcador = "|TESTE_MOCHILA:";
+
+    const posicao = resultado.lastIndexOf(marcador);
+
+    if (posicao === -1) {
+
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            "Não foi possível verificar os itens da mochila.";
+
+        return;
+
+    }
+
+    const saidaAluno = resultado.substring(0, posicao);
+
+    const dadosMochila = resultado.substring(
+        posicao + marcador.length
+    );
+
+    let itens;
 
     try {
 
-        document.write =
-            function(texto) {
+        itens = JSON.parse(dadosMochila);
 
-                resultado += texto;
+    } catch (erro) {
 
-            };
-
-
-        new Function(codigo)();
-
-
-        saida.innerHTML =
-            resultado ||
-            "Código executado sem saída.";
-
-    }
-
-    catch (erro) {
-
-        saida.innerHTML =
-            "Erro: " +
-            erro.message;
-
-    }
-
-    finally {
-
-        document.write =
-            writeOriginal;
-
-    }
-
-}
-
-
-function verificarCodigo() {
-
-    const codigo =
-        document
-        .getElementById("codigo")
-        .value
-        .toLowerCase();
-
-
-    let erros = [];
-
-
-    if (
-        !codigo.includes("[") ||
-        !codigo.includes("]")
-    ) {
-
-        erros.push(
-            "Crie um vetor usando [ ]."
-        );
+        itens = null;
 
     }
 
 
-    if (!codigo.includes("push")) {
+    if (!Array.isArray(itens) || itens.length < 2) {
 
-        erros.push(
-            "Use push() para adicionar um item."
-        );
-
-    }
-
-
-    if (!codigo.includes("for")) {
-
-        erros.push(
-            "Use for para percorrer o vetor."
-        );
-
-    }
-
-
-    const mensagem =
-        document
-        .getElementById("mensagem");
-
-
-    if (erros.length === 0) {
-
-        mensagem.className =
-            "mensagem sucesso";
-
+        mensagem.className = "mensagem erro";
 
         mensagem.innerHTML =
-            "<strong>✓ MISSÃO CONCLUÍDA!</strong><br><br>" +
-            "A mochila está pronta!";
+            "A mochila precisa conter os itens iniciais e o novo item adicionado.";
 
-
-        concluirFase(5);
+        return;
 
     }
 
-    else {
 
-        mensagem.className =
-            "mensagem erro";
+    const todosExibidos = itens.every((item, indice) => {
 
+    const textoItem = String(item);
+
+    const quantidadeNaMochila = itens.filter(
+        outroItem => String(outroItem) === textoItem
+    ).length;
+
+    const quantidadeNaSaida =
+        saidaAluno.split(textoItem).length - 1;
+
+    return quantidadeNaSaida >= quantidadeNaMochila;
+
+});
+
+
+    if (!todosExibidos) {
+
+        mensagem.className = "mensagem erro";
 
         mensagem.innerHTML =
-            erros.join("<br>");
+            "Confira se todos os itens da mochila estão sendo apresentados.";
+
+        return;
 
     }
 
+
+    // --------------------------------------------------
+    // 4. MISSÃO CONCLUÍDA
+    // --------------------------------------------------
+
+    mensagem.className = "mensagem sucesso";
+
+    mensagem.innerHTML =
+        "<strong>✓ MISSÃO CONCLUÍDA!</strong><br><br>" +
+        "A mochila está pronta!";
+
+    concluirFase(5);
+
 }
-
-

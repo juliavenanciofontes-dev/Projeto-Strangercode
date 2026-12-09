@@ -1,6 +1,18 @@
-// Texto inicial do editor usado pelo botão "Recomeçar código".
-const codigoInicial = document.getElementById("codigo").value;
 
+// ==================================================
+// TEXTO INICIAL DO EDITOR
+// ==================================================
+
+// Guarda a estrutura HTML original para o botão
+// "Recomeçar código" conseguir restaurá-la.
+
+const codigoInicial =
+    document.getElementById("codigo").value;
+
+
+// ==================================================
+// MOSTRAR DICA
+// ==================================================
 
 function mostrarDica() {
 
@@ -11,6 +23,10 @@ function mostrarDica() {
 }
 
 
+// ==================================================
+// MOSTRAR GABARITO
+// ==================================================
+
 function mostrarGabarito() {
 
     document
@@ -19,6 +35,10 @@ function mostrarGabarito() {
 
 }
 
+
+// ==================================================
+// RECOMEÇAR CÓDIGO
+// ==================================================
 
 function recomecarCodigo() {
 
@@ -34,29 +54,25 @@ function recomecarCodigo() {
 
     document
         .getElementById("mensagem")
-        .className =
-        "mensagem escondida";
+        .className = "mensagem escondida";
 
 }
 
 
-/* =========================================
-   RODAR CÓDIGO
-   ========================================= */
+// ==================================================
+// RODAR CÓDIGO
+// ==================================================
 
 function rodarCodigo() {
 
     const codigo =
-        document
-        .getElementById("codigo")
-        .value;
-
+        document.getElementById("codigo").value;
 
     const saida =
-        document
-        .getElementById("saida");
+        document.getElementById("saida");
 
 
+    // Verificar se o editor está vazio.
     if (codigo.trim() === "") {
 
         saida.innerHTML =
@@ -67,359 +83,174 @@ function rodarCodigo() {
     }
 
 
-    /*
-       Criamos um iframe para que o código
-       HTML + JavaScript do aluno seja
-       executado separadamente da página
-       principal do Stranger Code.
-    */
+    // Verificar se o executor foi carregado.
+    if (typeof executarCodigo7 !== "function") {
 
-    const iframe =
-        document.createElement("iframe");
+        saida.innerHTML =
+            "Erro: não foi possível carregar o executor da fase 7.";
 
+        console.error(
+            "A função executarCodigo7 não está disponível."
+        );
 
-    iframe.style.width = "100%";
-    iframe.style.minHeight = "350px";
-    iframe.style.border = "none";
-    iframe.style.background = "white";
-    iframe.style.borderRadius = "8px";
+        return;
+
+    }
 
 
-    /*
-       O sandbox permite executar JavaScript
-       dentro do código do aluno sem permitir
-       que ele altere a página principal.
-    */
-
-    iframe.setAttribute(
-        "sandbox",
-        "allow-scripts"
-    );
-
-
-    iframe.srcdoc = codigo;
-
-
-    saida.innerHTML = "";
-
-
-    saida.appendChild(iframe);
+    // Executar diretamente o documento escrito pelo aluno.
+    executarCodigo7(codigo);
 
 }
 
 
-/* =========================================
-   VERIFICAR CÓDIGO
-   ========================================= */
+// ==================================================
+// VERIFICAR CÓDIGO
+// ==================================================
 
-function verificarCodigo() {
+async function verificarCodigo() {
 
     const codigo =
-        document
-        .getElementById("codigo")
-        .value
-        .toLowerCase();
-
-
-    let erros = [];
-
-
-    /*
-       Verifica se o aluno criou elementos
-       HTML necessários.
-    */
-
-    const temInput =
-        codigo.includes("<input") ||
-        codigo.includes("input");
-
-
-    const temButton =
-        codigo.includes("<button") ||
-        codigo.includes("button");
-
-
-    const temParagrafo =
-        codigo.includes("<p") ||
-        codigo.includes("<p>") ||
-        codigo.includes("p>");
-
-
-    if (!temInput) {
-
-        erros.push(
-            "Está faltando criar um input."
-        );
-
-    }
-
-
-    if (!temButton) {
-
-        erros.push(
-            "Está faltando criar um button."
-        );
-
-    }
-
-
-    if (!temParagrafo) {
-
-        erros.push(
-            "Está faltando criar um elemento <p>."
-        );
-
-    }
-
-
-    /*
-       Verifica acesso aos elementos HTML.
-    */
-
-    if (
-        !codigo.includes(
-            "getelementbyid"
-        )
-    ) {
-
-        erros.push(
-            "Use document.getElementById() para acessar elementos HTML."
-        );
-
-    }
-
-
-    /*
-       Verifica se o aluno utilizou .value.
-    */
-
-    if (
-        !codigo.includes(".value")
-    ) {
-
-        erros.push(
-            "Use .value para pegar o valor digitado no input."
-        );
-
-    }
-
-
-    /*
-       Verifica se existe conversão para número.
-    */
-
-    const temConversao =
-        codigo.includes("number(") ||
-        codigo.includes("parseint(") ||
-        codigo.includes("parsefloat(");
-
-
-    if (!temConversao) {
-
-        erros.push(
-            "Converta o valor do input para número usando Number(), parseInt() ou parseFloat()."
-        );
-
-    }
-
-
-    /*
-       Verifica função.
-    */
-
-    if (
-        !codigo.includes("function")
-    ) {
-
-        erros.push(
-            "Crie uma função para calcular o dano."
-        );
-
-    }
-
-
-    /*
-       Verifica return.
-    */
-
-    if (
-        !codigo.includes("return")
-    ) {
-
-        erros.push(
-            "Sua função precisa utilizar return."
-        );
-
-    }
-
-
-    /*
-       Verifica if e else.
-    */
-
-    if (
-        !codigo.includes("if")
-    ) {
-
-        erros.push(
-            "Use if para verificar a situação da batalha."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes("else")
-    ) {
-
-        erros.push(
-            "Use else para definir o que acontece quando Vecna ainda está vivo."
-        );
-
-    }
-
-
-    /*
-       Verifica vetor.
-
-       Procuramos por [] e também por
-       métodos comuns de vetor.
-    */
-
-    const temVetor =
-        codigo.includes("[]") ||
-        codigo.includes("array");
-
-
-    if (!temVetor) {
-
-        erros.push(
-            "Crie um vetor para armazenar os ataques."
-        );
-
-    }
-
-
-    /*
-       Verifica se algo é adicionado ao vetor.
-    */
-
-    if (
-        !codigo.includes("push")
-    ) {
-
-        erros.push(
-            "Use push() para registrar os ataques no vetor."
-        );
-
-    }
-
-
-    /*
-       Verifica estrutura de repetição.
-
-       O exercício permite for OU while.
-    */
-
-    const temFor =
-        codigo.includes("for");
-
-
-    const temWhile =
-        codigo.includes("while");
-
-
-    if (
-        !temFor &&
-        !temWhile
-    ) {
-
-        erros.push(
-            "Use uma estrutura de repetição (for ou while) para percorrer o vetor."
-        );
-
-    }
-
-
-    /*
-       Verifica atualização do HTML.
-    */
-
-    const temInnerText =
-        codigo.includes("innertext");
-
-
-    const temInnerHTML =
-        codigo.includes("innerhtml");
-
-
-    if (
-        !temInnerText &&
-        !temInnerHTML
-    ) {
-
-        erros.push(
-            "Use innerText ou innerHTML para mostrar o resultado na página."
-        );
-
-    }
-
-
-    /*
-       Verifica evento de clique.
-    */
-
-    const temEventoClique =
-        codigo.includes("addeventlistener") ||
-        codigo.includes("onclick");
-
-    if (!temEventoClique) {
-        erros.push(
-            "Use onclick ou addEventListener() para detectar o clique no botão."
-        );
-    }
-
-
-    /*
-       Mostra resultado.
-    */
+        document.getElementById("codigo").value;
 
     const mensagem =
-        document
-        .getElementById("mensagem");
+        document.getElementById("mensagem");
 
 
-    if (erros.length === 0) {
+    // =========================================
+    // 1. VERIFICAR CÓDIGO VAZIO
+    // =========================================
 
-        mensagem.className =
-            "mensagem sucesso";
+    if (codigo.trim() === "") {
 
+        mensagem.className = "mensagem erro";
 
         mensagem.innerHTML =
-            "<strong>⚔ VECNA FOI DERROTADO!</strong>" +
-            "<br><br>" +
-            "Você utilizou os principais conhecimentos " +
-            "aprendidos durante o Stranger Code!" +
-            "<br><br>" +
-            "🎉 Você completou a batalha final!";
+            "<strong>⚠ Código vazio!</strong><br><br>" +
+            "Escreva seu HTML e JavaScript antes de verificar.";
 
-
-        concluirFase(7);
+        return;
 
     }
 
-    else {
 
-        mensagem.className =
-            "mensagem erro";
+    // =========================================
+    // 2. VERIFICAR DISPONIBILIDADE DO VALIDADOR
+    // =========================================
+
+    if (typeof analisarFase7 !== "function") {
+
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            "<strong>⚠ Erro na validação!</strong><br><br>" +
+            "Não foi possível carregar o validador da fase 7.";
+
+        console.error(
+            "A função analisarFase7 não está disponível."
+        );
+
+        return;
+
+    }
+
+
+    // =========================================
+    // 3. VALIDAR O DOCUMENTO
+    // =========================================
+
+    const resultado =
+        analisarFase7(codigo);
+
+
+    if (!resultado.sucesso) {
+
+        mensagem.className = "mensagem erro";
+
+        let listaErros = "";
+
+        for (const erro of resultado.erros) {
+
+            listaErros += "<li>" + erro + "</li>";
+
+        }
 
 
         mensagem.innerHTML =
-            "<strong>⚠ A batalha ainda não terminou!</strong>" +
-            "<br><br>" +
-            erros.join("<br><br>");
+            "<strong>✗ Ainda não!</strong><br><br>" +
+            "Encontramos alguns pontos que precisam ser corrigidos:" +
+            "<ul>" + listaErros + "</ul>";
+
+        return;
 
     }
+
+
+    // =========================================
+    // 4. VERIFICAR DISPONIBILIDADE DOS TESTES
+    // =========================================
+
+    if (
+        typeof verificarComportamentoFase7 !== "function"
+    ) {
+
+        mensagem.className = "mensagem erro";
+
+        mensagem.innerHTML =
+            "<strong>⚠ Erro na validação!</strong><br><br>" +
+            "Não foi possível carregar os testes de comportamento.";
+
+        return;
+
+    }
+
+
+    // =========================================
+    // 5. EXECUTAR TESTES DE COMPORTAMENTO
+    // =========================================
+
+    mensagem.className = "mensagem";
+
+    mensagem.innerHTML =
+        "<strong>⏳ Verificando batalha...</strong><br><br>" +
+        "Analisando o funcionamento do seu sistema.";
+
+
+    const comportamento =
+        await verificarComportamentoFase7(codigo);
+
+
+    if (!comportamento.sucesso) {
+
+        mensagem.className = "mensagem erro";
+
+        let listaErros = "";
+
+        for (const erro of comportamento.erros) {
+
+            listaErros += "<li>" + erro + "</li>";
+
+        }
+
+
+        mensagem.innerHTML =
+            "<strong>✗ Ainda não!</strong><br><br>" +
+            "A estrutura foi aprovada, mas encontramos problemas no funcionamento da batalha:" +
+            "<ul>" + listaErros + "</ul>";
+
+        return;
+
+    }
+
+
+    // =========================================
+    // 6. MISSÃO CONCLUÍDA
+    // =========================================
+
+    mensagem.className = "mensagem sucesso";
+
+    mensagem.innerHTML =
+        "<strong>✓ MISSÃO CONCLUÍDA!</strong><br><br>" +
+        "Vecna foi derrotado e o portal foi fechado!";
 
 }
-

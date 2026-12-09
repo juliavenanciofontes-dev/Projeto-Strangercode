@@ -22,52 +22,43 @@ function mostrarGabarito() {
 
 function recomecarCodigo() {
 
-    document
-        .getElementById("codigo")
-        .value = codigoInicial;
+    document.getElementById("codigo").value = codigoInicial;
 
+    document.getElementById("saida").innerHTML = "";
 
-    document
-        .getElementById("saida")
-        .innerHTML = "";
+    document.getElementById("mensagem").className = "mensagem escondida";
 
+    document.getElementById("lampada").src =
+        "../assents/lampada-apagada.png";
 
-    document
-        .getElementById("mensagem")
-        .className =
-        "mensagem escondida";
+    window.mudarLuz = undefined;
 
 }
 
 
 function rodarCodigo() {
 
-    const codigo =
-        document
-        .getElementById("codigo")
-        .value;
-
-
-    const saida =
-        document
-        .getElementById("saida");
-
+    const codigo = document.getElementById("codigo").value;
+    const saida = document.getElementById("saida");
 
     try {
 
-        new Function(codigo)();
+        const mudarLuzAluno = obterFuncaoMudarLuz(codigo);
 
+        if (typeof mudarLuzAluno !== "function") {
 
-        saida.innerHTML =
-            "Código executado!";
+            saida.innerHTML = "Crie uma função chamada mudarLuz().";
+            return;
 
-    }
+        }
 
-    catch (erro) {
+        window.mudarLuz = mudarLuzAluno;
 
-        saida.innerHTML =
-            "Erro: " +
-            erro.message;
+        saida.innerHTML = "Código executado! Clique no botão para testar as luzes.";
+
+    } catch (erro) {
+
+        saida.innerHTML = "Erro: " + erro.message;
 
     }
 
@@ -76,214 +67,119 @@ function rodarCodigo() {
 
 function testarLuzes() {
 
+    const codigo = document.getElementById("codigo").value;
+    const saida = document.getElementById("saida");
+
     try {
 
-        const codigo =
-            document
-            .getElementById("codigo")
-            .value;
+        const mudarLuzAluno = obterFuncaoMudarLuz(codigo);
 
+        if (typeof mudarLuzAluno !== "function") {
 
-        const executar =
-            new Function(
-                codigo +
-                `
-                return typeof mudarLuz === "function"
-                    ? mudarLuz
-                    : null;
-                `
-            );
-
-
-        const mudarLuzAluno =
-            executar();
-
-
-        if (
-            typeof mudarLuzAluno ===
-            "function"
-        ) {
-
-            window.mudarLuz =
-                mudarLuzAluno;
-
-            mudarLuz();
-
-            document
-                .getElementById("saida")
-                .innerHTML =
-                "Lâmpada alterada!";
+            saida.innerHTML = "Crie uma função chamada mudarLuz().";
+            return;
 
         }
 
-        else {
+        window.mudarLuz = mudarLuzAluno;
 
-            document
-                .getElementById("saida")
-                .innerHTML =
-                "Crie a função mudarLuz().";
+        mudarLuzAluno();
 
-        }
+        saida.innerHTML = "Teste realizado! A lâmpada mudou de estado.";
 
-    }
+    } catch (erro) {
 
-    catch (erro) {
-
-        document
-            .getElementById("saida")
-            .innerHTML =
-            "Erro: " +
-            erro.message;
+        saida.innerHTML = "Erro: " + erro.message;
 
     }
 
 }
 
+
 function verificarCodigo() {
 
     const codigo =
-        document
-        .getElementById("codigo")
-        .value
-        .toLowerCase();
-
-
-    let erros = [];
-
-
-    if (
-        !codigo.includes(
-            "getelementbyid"
-        )
-    ) {
-
-        erros.push(
-            "Use getElementById()."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "function"
-        )
-    ) {
-
-        erros.push(
-            "Crie uma função para mudar a lâmpada."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "mudarluz"
-        )
-    ) {
-
-        erros.push(
-            "Crie uma função chamada mudarLuz()."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "if"
-        )
-    ) {
-
-        erros.push(
-            "Use if para verificar o estado da lâmpada."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "else"
-        )
-    ) {
-
-        erros.push(
-            "Use else para alternar a lâmpada."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            ".src"
-        )
-    ) {
-
-        erros.push(
-            "Use .src para trocar a imagem da lâmpada."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "lampada-acesa.png"
-        )
-    ) {
-
-        erros.push(
-            "Use a imagem da lâmpada acesa."
-        );
-
-    }
-
-
-    if (
-        !codigo.includes(
-            "lampada-apagada.png"
-        )
-    ) {
-
-        erros.push(
-            "Use a imagem da lâmpada apagada."
-        );
-
-    }
-
+        document.getElementById("codigo").value;
 
     const mensagem =
-        document
-        .getElementById("mensagem");
+        document.getElementById("mensagem");
 
 
-    if (erros.length === 0) {
+    // ==================================================
+    // 1. ANALISAR A ESTRUTURA DO CÓDIGO
+    // ==================================================
 
-        mensagem.className =
-            "mensagem sucesso";
+    const analise = analisarFase6(codigo);
 
+
+    if (!analise.sucesso) {
+
+        mensagem.className = "mensagem erro";
 
         mensagem.innerHTML =
-            "<strong>✓ MISSÃO CONCLUÍDA!</strong><br><br>" +
-            "As luzes responderam!";
+            analise.erros.join("<br>");
 
-
-        concluirFase(6);
+        return;
 
     }
 
-    else {
 
-        mensagem.className =
-            "mensagem erro";
+    // ==================================================
+    // 2. TESTAR A ALTERNÂNCIA DAS LUZES
+    // ==================================================
 
+    const resultadoTeste =
+        testarAlternanciaLuzes(codigo);
+
+
+    if (!resultadoTeste) {
+
+        mensagem.className = "mensagem erro";
 
         mensagem.innerHTML =
-            erros.join("<br>");
+            "A estrutura está correta, mas a lâmpada não está alternando corretamente entre acesa e apagada.";
+
+        return;
 
     }
+
+
+    // ==================================================
+    // 3. MISSÃO CONCLUÍDA
+    // ==================================================
+
+    mensagem.className = "mensagem sucesso";
+
+    mensagem.innerHTML =
+        "<strong>✓ MISSÃO CONCLUÍDA!</strong><br><br>" +
+        "As luzes responderam!";
+
+    concluirFase(6);
+
+}
+
+
+function obterFuncaoMudarLuz(codigo) {
+
+    const executar = new Function(
+        "document",
+        "window",
+
+        codigo + `
+
+            if (typeof mudarLuz === "function") {
+                return mudarLuz;
+            }
+
+            if (typeof window.mudarLuz === "function") {
+                return window.mudarLuz;
+            }
+
+            return null;
+
+        `
+    );
+
+    return executar(document, window);
 
 }
