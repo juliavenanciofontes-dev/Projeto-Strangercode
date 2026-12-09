@@ -1,57 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b10">
     <title>Stranger Code - Capítulo 4</title>
-
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
+<body data-fase="4">
 
     <div class="background"></div>
 
-    <section class="tela">
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="../index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li class="esconder-mobile"><span>Capítulo quatro • 4 de 7</span></li>
+                <li><a href="../mapa.html" class="voltar botao botao-fantasma">← Voltar ao mapa</a></li>
+            </ul>
+        </div>
+    </nav>
 
-        <header>
-            <h1>STRANGER CODE</h1>
+    <main class="tela">
 
-            <p class="subtitle">
-                CAPÍTULO QUATRO
-            </p>
-        </header>
-
-        <a href="../index.html" class="voltar">
-            ← Voltar ao mapa
-        </a>
-
-        <div class="fase-container">
-
-            <div class="missao">
-
-                <span class="numero">
-                    CAPÍTULO QUATRO
-                </span>
-
-                <h2>
-                    O Último Confronto
-                </h2>
-
-                <p>
-                    O Demogorgon apareceu!
+        <!-- APRESENTAÇÃO DO CAPÍTULO -->
+        <header class="fase-hero">
+            <img src="../assents/batalha.jpg" alt="Batalha">
+            <span class="numero">Capítulo quatro</span>
+            <h1>O Último Confronto</h1>
+            <p class="historia-fase">
+                O Demogorgon apareceu!
 
                     Agora, a equipe precisa enfrentar
                     uma batalha para derrotar a criatura.
 
                     A cada ataque, a vida do inimigo diminui.
                     Mas será que a equipe conseguirá derrotá-lo?
-                </p>
+            </p>
+            <span id="seloConcluido" class="selo-concluido escondida">✓ Capítulo concluído</span>
+        </header>
+
+        <div class="fase-container">
+
+            <!-- MISSÃO -->
+            <section class="missao" aria-label="Missão do capítulo">
+
+                <h2 class="sr-only">Missão do capítulo</h2>
 
                 <h3>SUA MISSÃO</h3>
 
@@ -81,47 +77,25 @@
                 </p>
 
                 <div class="botoes-missao">
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarDica()"
-                    >
-                        💡 Ver dica
+                    <button class="botao-secundario" onclick="mostrarDica()" data-alvo="dica" aria-controls="dica">
+                        Ver dica
                     </button>
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarGabarito()"
-                    >
-                        📖 Ver gabarito
+                    <button class="botao-secundario" onclick="mostrarGabarito()" data-alvo="gabarito" aria-controls="gabarito">
+                        Ver gabarito
                     </button>
-
                 </div>
 
-                <div
-                    id="dica"
-                    class="caixa-ajuda escondida"
-                >
-
-while (vida > 0) {
+                <div id="dica" class="caixa-ajuda caixa-codigo escondida">while (vida > 0) {
 
     vida = vida - dano;
 
 }
 
-Use for para repetir ataques.
+Use for para repetir ataques.</div>
 
-                </div>
-
-                <div
-                    id="gabarito"
-                    class="caixa-ajuda escondida"
-                >
-
-let vida = 100;
+                <div id="gabarito" class="caixa-ajuda caixa-codigo escondida">let vida = 100;
 
 let dano = 20;
-
 
 while (vida > 0) {
 
@@ -133,7 +107,6 @@ while (vida > 0) {
 
 }
 
-
 for (
     let i = 0;
     i < 3;
@@ -144,29 +117,27 @@ for (
         "Ataque realizado!&lt;br&gt;"
     );
 
-}
+}</div>
 
-                </div>
+            </section>
 
-            </div>
-
-            <div class="editor">
+            <!-- EDITOR -->
+            <section class="editor" aria-label="Editor de código">
 
                 <div class="editor-topo">
-
                     <span>EDITOR.JS</span>
-
                     <span>JAVASCRIPT</span>
-
                 </div>
 
-                <textarea
+                <div class="area-codigo">
+                    <div id="numerosLinha" class="numeros-linha" aria-hidden="true"></div>
+                    <textarea aria-label="Editor de código" placeholder="// Escreva seu código aqui..."
                     id="codigo"
                     spellcheck="false"
                 ></textarea>
+                </div>
 
                 <div class="botoes">
-
                     <button onclick="rodarCodigo()">
                         ▶ Rodar
                     </button>
@@ -181,7 +152,7 @@ for (
                     >
                         ↻ Recomeçar código
                     </button>
-
+                    <span class="atalho">Ctrl + Enter para rodar</span>
                 </div>
 
                 <div
@@ -198,22 +169,27 @@ for (
                     class="saida"
                 ></div>
 
-            </div>
+            </section>
 
         </div>
 
-        <footer>
-            Stranger Code • Hawkins, Indiana
-        </footer>
+        <nav class="nav-fases" aria-label="Navegação entre capítulos">
+            <a href="fase3.html"><small>← Capítulo anterior</small><strong>O Cálculo do Dano</strong></a>
+            <a class="proxima" href="fase5.html"><small>Próximo capítulo →</small><strong>A Mochila do Dustin</strong></a>
+        </nav>
 
-    </section>
+    </main>
+
+    <footer>
+        Stranger Code • Hawkins, Indiana
+    </footer>
 
     <script src="../js/progresso.js"></script>
     <script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
     <script src="../js/executor.js"></script>
     <script src="../js/validador4.js"></script>
     <script src="../js/fase4.js"></script>
-
+    <script src="../js/visual.js"></script>
 </body>
 
 </html>

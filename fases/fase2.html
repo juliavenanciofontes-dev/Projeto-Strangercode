@@ -1,79 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Stranger Code - Capítulo 2
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="../style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b10">
+    <title>Stranger Code - Capítulo 2</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
-
-<body>
+<body data-fase="2">
 
     <div class="background"></div>
 
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="../index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li class="esconder-mobile"><span>Capítulo dois • 2 de 7</span></li>
+                <li><a href="../mapa.html" class="voltar botao botao-fantasma">← Voltar ao mapa</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <section class="tela">
+    <main class="tela">
 
-        <header>
-
-            <h1>STRANGER CODE</h1>
-
-            <p class="subtitle">
-                CAPÍTULO DOIS
-            </p>
-
-        </header>
-
-
-        <a
-            href="../index.html"
-            class="voltar"
-        >
-            ← Voltar ao mapa
-        </a>
-
-
-        <div class="fase-container">
-
-
-            <!-- MISSÃO -->
-
-            <div class="missao">
-
-                <span class="numero">
-                    CAPÍTULO DOIS
-                </span>
-
-
-                <h2>
-                    O Desafio do Fliperama
-                </h2>
-
-
-                <p>
-                    Hawkins, 1983. Mike e Dustin estão no
+        <!-- APRESENTAÇÃO DO CAPÍTULO -->
+        <header class="fase-hero">
+            <img src="../assents/laboratorio.jpg" alt="Laboratório">
+            <span class="numero">Capítulo dois</span>
+            <h1>O Desafio do Fliperama</h1>
+            <p class="historia-fase">
+                Hawkins, 1983. Mike e Dustin estão no
                     Palace Arcade disputando uma competição
                     de videogame. Os dois querem descobrir
                     quem conseguiu alcançar a pontuação
                     necessária para vencer o desafio.
-                </p>
+            </p>
+            <span id="seloConcluido" class="selo-concluido escondida">✓ Capítulo concluído</span>
+        </header>
 
+        <div class="fase-container">
+
+            <!-- MISSÃO -->
+            <section class="missao" aria-label="Missão do capítulo">
+
+                <h2 class="sr-only">Missão do capítulo</h2>
 
                 <h3>
                     SUA MISSÃO
@@ -91,50 +63,25 @@
                     jogar novamente.
                 </p>
 
-
                 <div class="botoes-missao">
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarDica()"
-                    >
-                        💡 Ver dica
+                    <button class="botao-secundario" onclick="mostrarDica()" data-alvo="dica" aria-controls="dica">
+                        Ver dica
                     </button>
-
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarGabarito()"
-                    >
-                        📖 Ver gabarito
+                    <button class="botao-secundario" onclick="mostrarGabarito()" data-alvo="gabarito" aria-controls="gabarito">
+                        Ver gabarito
                     </button>
-
                 </div>
 
-
-                <div
-                    id="dica"
-                    class="caixa-ajuda escondida"
-                >
-
-Para registrar a pontuação, você pode utilizar:
+                <div id="dica" class="caixa-ajuda caixa-codigo escondida">Para registrar a pontuação, você pode utilizar:
 
 let pontuacao = parseInt(
     prompt("Digite sua pontuação")
 );
 
 Lembre-se de que o jogador precisa alcançar
-1.000 pontos para vencer o desafio!
+1.000 pontos para vencer o desafio!</div>
 
-                </div>
-
-
-                <div
-                    id="gabarito"
-                    class="caixa-ajuda escondida"
-                >
-
-let pontuacao = parseInt(
+                <div id="gabarito" class="caixa-ajuda caixa-codigo escondida">let pontuacao = parseInt(
     prompt("Digite sua pontuação")
 );
 
@@ -150,38 +97,27 @@ if (pontuacao >= 1000) {
         "Você precisa jogar novamente!"
     );
 
-}
+}</div>
 
-                </div>
-
-            </div>
-
+            </section>
 
             <!-- EDITOR -->
-
-            <div class="editor">
+            <section class="editor" aria-label="Editor de código">
 
                 <div class="editor-topo">
-
-                    <span>
-                        EDITOR.JS
-                    </span>
-
-                    <span>
-                        JAVASCRIPT
-                    </span>
-
+                    <span>EDITOR.JS</span>
+                    <span>JAVASCRIPT</span>
                 </div>
 
-
-                <textarea
+                <div class="area-codigo">
+                    <div id="numerosLinha" class="numeros-linha" aria-hidden="true"></div>
+                    <textarea aria-label="Editor de código" placeholder="// Escreva seu código aqui..."
                     id="codigo"
                     spellcheck="false"
                 ></textarea>
-
+                </div>
 
                 <div class="botoes">
-
                     <button onclick="rodarCodigo()">
                         ▶ Rodar
                     </button>
@@ -198,9 +134,8 @@ if (pontuacao >= 1000) {
                     >
                         ↻ Recomeçar código
                     </button>
-
+                    <span class="atalho">Ctrl + Enter para rodar</span>
                 </div>
-
 
                 <div
                     id="mensagem"
@@ -220,26 +155,27 @@ if (pontuacao >= 1000) {
                     class="saida"
                 ></div>
 
-            </div>
+            </section>
 
         </div>
 
+        <nav class="nav-fases" aria-label="Navegação entre capítulos">
+            <a href="fase1.html"><small>← Capítulo anterior</small><strong>A Ficha de Onze</strong></a>
+            <a class="proxima" href="fase3.html"><small>Próximo capítulo →</small><strong>O Cálculo do Dano</strong></a>
+        </nav>
 
-        <footer>
+    </main>
 
-            Stranger Code • Hawkins, Indiana
+    <footer>
+        Stranger Code • Hawkins, Indiana
+    </footer>
 
-        </footer>
-
-    </section>
-
-
-<script src="../js/progresso.js"></script>
+    <script src="../js/progresso.js"></script>
 <script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
 <script src="../js/executor.js"></script>
 <script src="../js/validador2.js"></script>
 <script src="../js/fase2.js"></script>
-
+    <script src="../js/visual.js"></script>
 </body>
 
 </html>

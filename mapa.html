@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Escolha um capítulo do Stranger Code e continue sua jornada pelo JavaScript.">
+    <meta name="theme-color" content="#0a0b10">
+    <title>Stranger Code — Mapa de capítulos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="mapa.html" aria-current="page">Capítulos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="mapa" class="tela">
+
+        <header class="cabecalho-pagina">
+            <span class="secao-rotulo">Mapa de Hawkins</span>
+            <h1>Escolha seu próximo capítulo</h1>
+            <p class="subtitle">
+                Aprenda JavaScript um capítulo por vez. Cada missão libera uma nova
+                habilidade, e todas elas serão necessárias contra Vecna.
+            </p>
+
+            <div class="progresso-caixa">
+                <p id="progresso">0 de 7 capítulos concluídos</p>
+                <div class="barra" role="progressbar" aria-label="Progresso da aventura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="barraProgresso" class="barra-preenchida"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="mapa">
+
+            <!-- Fase 1 -->
+            <div id="card1" class="card fase-disponivel" style="--i: 1" role="link" aria-label="Capítulo um: A Ficha de Onze" onclick="abrirFase(1)">
+                <img src="./assents/eleven.jpg" alt="Onze" class="imagem-fase">
+                <div class="card-corpo">
+                    <span class="numero">Capítulo um</span>
+                    <h2>A Ficha de Onze</h2>
+                    <ul class="conceitos">
+                        <li>variáveis</li>
+                        <li>prompt</li>
+                        <li>parseInt</li>
+                        <li>parseFloat</li>
+                        <li>document.write</li>
+                    </ul>
+                </div>
+                <span id="status1" class="status">DISPONÍVEL</span>
+            </div>
+
+            <!-- Fase 2 -->
+            <div id="card2" class="card fase-disponivel" style="--i: 2" role="link" aria-label="Capítulo dois: O Desafio do Fliperama" onclick="abrirFase(2)">
+                <img src="./assents/laboratorio.jpg" alt="Laboratório" class="imagem-fase">
+                <div class="card-corpo">
+                    <span class="numero">Capítulo dois</span>
+                    <h2>O Desafio do Fliperama</h2>
+                    <ul class="conceitos">
+                        <li>tudo do anterior</li>
+                        <li>if</li>
+                        <li>else</li>
+                    </ul>
+                </div>
+                <span id="status2" class="status">DISPONÍVEL</span>
+            </div>
+
+            <!-- Fase 3 -->
+            <div id="card3" class="card fase-disponivel" style="--i: 3" role="link" aria-label="Capítulo três: O Cálculo do Dano" onclick="abrirFase(3)">
+                <img src="./assents/dano.jpg" alt="Dano" class="imagem-fase">
+                <div class="card-corpo">
+                    <span class="numero">Capítulo três</span>
+                    <h2>O Cálculo do Dano</h2>
+                    <ul class="conceitos">
+                        <li>tudo dos anteriores</li>
+                        <li>funções</li>
+                        <li>return</li>
+                    </ul>
+                </div>
+                <span id="status3" class="status">DISPONÍVEL</span>
+            </div>
+
+            <!-- Fase 4 -->
+            <div id="card4" class="card fase-disponivel" style="--i: 4" role="link" aria-label="Capítulo quatro: O Último Confronto" onclick="abrirFase(4)">
+                <img src="./assents/batalha.jpg" alt="Batalha" class="imagem-fase">
+                <div class="card-corpo">
+                    <span class="numero">Capítulo quatro</span>
+                    <h2>O Último Confronto</h2>
+                    <ul class="conceitos">
+                        <li>tudo dos anteriores</li>
+                        <li>while</li>
+                        <li>for</li>
+                    </ul>
+                </div>
+                <span id="status4" class="status">DISPONÍVEL</span>
+            </div>
+
+            <!-- Fase 5 -->
+            <div id="card5" class="card fase-disponivel" style="--i: 5" role="link" aria-label="Capítulo cinco: A Mochila do Dustin" onclick="abrirFase(5)">
+                <img src="./assents/dustin.jpg" alt="Dustin" class="imagem-fase">
+                <div class="card-corpo">
+                    <span class="numero">Capítulo cinco</span>
+                    <h2>A Mochila do Dustin</h2>
+                    <ul class="conceitos">
+                        <li>tudo dos anteriores</li>
+                        <li>vetores</li>
+                    </ul>
+                </div>
+                <span id="status5" class="status">DISPONÍVEL</span>
+            </div>
+
+            <!-- Fase 6 -->
+            <div id="card6" class="card fase-disponivel" style="--i: 6" role="link" aria-label="Capítulo seis: As Luzes da Joyce" onclick="abrirFase(6)">
+                <img src="./assents/joyce.jpg" alt="Joyce" class="imagem-fase">
+                <div class="card-corpo">
+                    <span class="numero">Capítulo seis</span>
+                    <h2>As Luzes da Joyce</h2>
+                    <ul class="conceitos">
+                        <li>tudo dos anteriores</li>
+                        <li>HTML + JavaScript</li>
+                    </ul>
+                </div>
+                <span id="status6" class="status">DISPONÍVEL</span>
+            </div>
+
+            <!-- Batalha final -->
+            <div id="card7" class="card boss fase-disponivel" style="--i: 7" role="link" aria-label="Batalha final: Vecna e o Mundo Invertido" onclick="abrirFase(7)">
+                <img src="./assents/vecna.jpg" alt="Vecna" class="imagem-vecna">
+                <div class="card-corpo">
+                    <span class="numero">Batalha final</span>
+                    <h2>Vecna e o Mundo Invertido</h2>
+                    <p>
+                        Tudo junto: JavaScript + HTML. Construa seu próprio sistema de combate
+                        e feche o portal de uma vez por todas.
+                    </p>
+                    <ul class="conceitos">
+                        <li>variáveis</li>
+                        <li>funções</li>
+                        <li>vetores</li>
+                        <li>laços</li>
+                        <li>DOM</li>
+                        <li>eventos</li>
+                    </ul>
+                </div>
+                <span id="status7" class="status">DISPONÍVEL</span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Projeto educacional • A cada capítulo uma nova habilidade.
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="js/visual.js"></script>
+</body>
+
+</html>

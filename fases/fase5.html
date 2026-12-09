@@ -2,78 +2,51 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Stranger Code - Capítulo 5
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="../style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b10">
+    <title>Stranger Code - Capítulo 5</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
-
-<body>
+<body data-fase="5">
 
     <div class="background"></div>
 
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="../index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li class="esconder-mobile"><span>Capítulo cinco • 5 de 7</span></li>
+                <li><a href="../mapa.html" class="voltar botao botao-fantasma">← Voltar ao mapa</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <section class="tela">
+    <main class="tela">
 
-        <header>
-
-            <h1>STRANGER CODE</h1>
-
-            <p class="subtitle">
-                CAPÍTULO CINCO
-            </p>
-
-        </header>
-
-
-        <a
-            href="../index.html"
-            class="voltar"
-        >
-            ← Voltar ao mapa
-        </a>
-
-
-        <div class="fase-container">
-
-
-            <div class="missao">
-
-                <span class="numero">
-                    CAPÍTULO CINCO
-                </span>
-
-
-                <h2>
-                    A Mochila do Dustin
-                </h2>
-
-
-                <p>
-Dustin está preparando sua mochila
+        <!-- APRESENTAÇÃO DO CAPÍTULO -->
+        <header class="fase-hero">
+            <img src="../assents/dustin.jpg" alt="Dustin">
+            <span class="numero">Capítulo cinco</span>
+            <h1>A Mochila do Dustin</h1>
+            <p class="historia-fase">
+                Dustin está preparando sua mochila
 para uma nova aventura.
 
 Ele precisa organizar todos os itens
 que serão levados para a missão.
-                </p>
+            </p>
+            <span id="seloConcluido" class="selo-concluido escondida">✓ Capítulo concluído</span>
+        </header>
 
+        <div class="fase-container">
 
-                
-                
+            <!-- MISSÃO -->
+            <section class="missao" aria-label="Missão do capítulo">
+
+                <h2 class="sr-only">Missão do capítulo</h2>
+
                 <h3>SUA MISSÃO</h3>
 
                 <p>
@@ -87,35 +60,16 @@ que serão levados para a missão.
                     armazenados.
                 </p>
 
-
-
-
                 <div class="botoes-missao">
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarDica()"
-                    >
-                        💡 Ver dica
+                    <button class="botao-secundario" onclick="mostrarDica()" data-alvo="dica" aria-controls="dica">
+                        Ver dica
                     </button>
-
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarGabarito()"
-                    >
-                        📖 Ver gabarito
+                    <button class="botao-secundario" onclick="mostrarGabarito()" data-alvo="gabarito" aria-controls="gabarito">
+                        Ver gabarito
                     </button>
-
                 </div>
 
-
-                <div
-                    id="dica"
-                    class="caixa-ajuda escondida"
-                >
-
-let mochila = [
+                <div id="dica" class="caixa-ajuda caixa-codigo escondida">let mochila = [
     "lanterna",
     "comida"
 ];
@@ -125,27 +79,17 @@ mochila.push(
 );
 
 Use mochila.length
-dentro do for.
+dentro do for.</div>
 
-                </div>
-
-
-                <div
-                    id="gabarito"
-                    class="caixa-ajuda escondida"
-                >
-
-let mochila = [
+                <div id="gabarito" class="caixa-ajuda caixa-codigo escondida">let mochila = [
     "lanterna",
     "comida",
     "walkie-talkie"
 ];
 
-
 mochila.push(
     "bússola"
 );
-
 
 for (
     let i = 0;
@@ -158,36 +102,27 @@ for (
         "&lt;br&gt;"
     );
 
-}
+}</div>
 
-                </div>
+            </section>
 
-            </div>
-
-
-            <div class="editor">
+            <!-- EDITOR -->
+            <section class="editor" aria-label="Editor de código">
 
                 <div class="editor-topo">
-
-                    <span>
-                        EDITOR.JS
-                    </span>
-
-                    <span>
-                        JAVASCRIPT
-                    </span>
-
+                    <span>EDITOR.JS</span>
+                    <span>JAVASCRIPT</span>
                 </div>
 
-
-                <textarea
+                <div class="area-codigo">
+                    <div id="numerosLinha" class="numeros-linha" aria-hidden="true"></div>
+                    <textarea aria-label="Editor de código" placeholder="// Escreva seu código aqui..."
                     id="codigo"
                     spellcheck="false"
                 ></textarea>
-
+                </div>
 
                 <div class="botoes">
-
                     <button onclick="rodarCodigo()">
                         ▶ Rodar
                     </button>
@@ -204,9 +139,8 @@ for (
                     >
                         ↻ Recomeçar código
                     </button>
-
+                    <span class="atalho">Ctrl + Enter para rodar</span>
                 </div>
-
 
                 <div
                     id="mensagem"
@@ -224,24 +158,27 @@ for (
                     class="saida"
                 ></div>
 
-            </div>
+            </section>
 
         </div>
 
+        <nav class="nav-fases" aria-label="Navegação entre capítulos">
+            <a href="fase4.html"><small>← Capítulo anterior</small><strong>O Último Confronto</strong></a>
+            <a class="proxima" href="fase6.html"><small>Próximo capítulo →</small><strong>As Luzes da Joyce</strong></a>
+        </nav>
 
-        <footer>
-            Stranger Code • Hawkins, Indiana
-        </footer>
+    </main>
 
-    </section>
+    <footer>
+        Stranger Code • Hawkins, Indiana
+    </footer>
 
-
-<script src="../js/progresso.js"></script>
+    <script src="../js/progresso.js"></script>
 <script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
 <script src="../js/executor.js"></script>
 <script src="../js/validador5.js"></script>
 <script src="../js/fase5.js"></script>
-
+    <script src="../js/visual.js"></script>
 </body>
 
 </html>

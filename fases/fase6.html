@@ -1,71 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Stranger Code - Capítulo 6
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="../style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b10">
+    <title>Stranger Code - Capítulo 6</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
-
-<body>
+<body data-fase="6">
 
     <div class="background"></div>
 
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="../index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li class="esconder-mobile"><span>Capítulo seis • 6 de 7</span></li>
+                <li><a href="../mapa.html" class="voltar botao botao-fantasma">← Voltar ao mapa</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <section class="tela">
+    <main class="tela">
 
-        <header>
-
-            <h1>STRANGER CODE</h1>
-
-            <p class="subtitle">
-                CAPÍTULO SEIS
-            </p>
-
-        </header>
-
-
-        <a
-            href="../index.html"
-            class="voltar"
-        >
-            ← Voltar ao mapa
-        </a>
-
-
-        <div class="fase-container">
-
-
-            <div class="missao">
-
-                <span class="numero">
-                    CAPÍTULO SEIS
-                </span>
-
-
-                <h2>
-                    As Luzes da Joyce
-                </h2>
-
-
-                <p>
-                    Joyce descobriu que as luzes de Natal
+        <!-- APRESENTAÇÃO DO CAPÍTULO -->
+        <header class="fase-hero">
+            <img src="../assents/joyce.jpg" alt="Joyce">
+            <span class="numero">Capítulo seis</span>
+            <h1>As Luzes da Joyce</h1>
+            <p class="historia-fase">
+                Joyce descobriu que as luzes de Natal
                     podem ser usadas para se comunicar
                     com Will.
                     <br><br>
@@ -75,8 +41,16 @@
                     <br><br>
                     Cada clique no botão deverá fazer
                     a lâmpada trocar de estado.
-                </p>
+            </p>
+            <span id="seloConcluido" class="selo-concluido escondida">✓ Capítulo concluído</span>
+        </header>
 
+        <div class="fase-container">
+
+            <!-- MISSÃO -->
+            <section class="missao" aria-label="Missão do capítulo">
+
+                <h2 class="sr-only">Missão do capítulo</h2>
 
                 <h3>SUA MISSÃO</h3>
 
@@ -96,31 +70,16 @@
                     <b>mudarLuz()</b>.
                 </p>
 
-
                 <div class="botoes-missao">
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarDica()"
-                    >
-                        💡 Ver dica
+                    <button class="botao-secundario" onclick="mostrarDica()" data-alvo="dica" aria-controls="dica">
+                        Ver dica
                     </button>
-
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarGabarito()"
-                    >
-                        📖 Ver gabarito
+                    <button class="botao-secundario" onclick="mostrarGabarito()" data-alvo="gabarito" aria-controls="gabarito">
+                        Ver gabarito
                     </button>
-
                 </div>
 
-
-                <div
-                    id="dica"
-                    class="caixa-ajuda escondida"
-                >
+                <div id="dica" class="caixa-ajuda escondida">
 
                     <p>
                         Primeiro, pense em como acessar
@@ -145,14 +104,9 @@
                         <b>mudarLuz()</b>, pois é ela
                         que será chamada pelo botão.
                     </p>
+                    </div>
 
-                </div>
-
-
-                <div
-                    id="gabarito"
-                    class="caixa-ajuda escondida"
-                >
+                <div id="gabarito" class="caixa-ajuda escondida">
 
                     <pre><code>let lampada =
     document.getElementById("lampada");
@@ -170,36 +124,27 @@ function mudarLuz() {
     }
 
 }</code></pre>
+                    </div>
 
-                </div>
+            </section>
 
-
-            </div>
-
-
-            <div class="editor">
+            <!-- EDITOR -->
+            <section class="editor" aria-label="Editor de código">
 
                 <div class="editor-topo">
-
-                    <span>
-                        EDITOR.JS
-                    </span>
-
-                    <span>
-                        JAVASCRIPT
-                    </span>
-
+                    <span>EDITOR.JS</span>
+                    <span>JAVASCRIPT</span>
                 </div>
 
-
-                <textarea
+                <div class="area-codigo">
+                    <div id="numerosLinha" class="numeros-linha" aria-hidden="true"></div>
+                    <textarea aria-label="Editor de código" placeholder="// Escreva seu código aqui..."
                     id="codigo"
                     spellcheck="false"
                 ></textarea>
-
+                </div>
 
                 <div class="botoes">
-
                     <button onclick="rodarCodigo()">
                         ▶ Rodar
                     </button>
@@ -225,9 +170,8 @@ function mudarLuz() {
                     >
                         💡 Testar luzes
                     </button>
-
+                    <span class="atalho">Ctrl + Enter para rodar</span>
                 </div>
-
 
                 <div
                     id="mensagem"
@@ -240,7 +184,7 @@ function mudarLuz() {
                 </div>
 
 
-                <div class="saida">
+                <div class="saida saida-luzes">
 
                     <img
                         id="lampada"
@@ -261,25 +205,27 @@ function mudarLuz() {
 
                 </div>
 
-
-            </div>
+            </section>
 
         </div>
 
+        <nav class="nav-fases" aria-label="Navegação entre capítulos">
+            <a href="fase5.html"><small>← Capítulo anterior</small><strong>A Mochila do Dustin</strong></a>
+            <a class="proxima" href="fase7.html"><small>Próximo capítulo →</small><strong>Vecna e o Mundo Invertido</strong></a>
+        </nav>
 
-        <footer>
-            Stranger Code • Hawkins, Indiana
-        </footer>
+    </main>
 
-    </section>
-
+    <footer>
+        Stranger Code • Hawkins, Indiana
+    </footer>
 
     <script src="../js/progresso.js"></script>
     <script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
     <script src="../js/executor.js"></script>
     <script src="../js/validador6.js"></script>
     <script src="../js/fase6.js"></script>
-
+    <script src="../js/visual.js"></script>
 </body>
 
 </html>

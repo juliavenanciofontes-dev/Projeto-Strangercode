@@ -2,74 +2,51 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-    <title>
-        Stranger Code - Capítulo 1
-    </title>
-
-    <link rel="stylesheet"
-        href="../style.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b10">
+    <title>Stranger Code - Capítulo 1</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
-
-<body>
+<body data-fase="1">
 
     <div class="background"></div>
 
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="../index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li class="esconder-mobile"><span>Capítulo um • 1 de 7</span></li>
+                <li><a href="../mapa.html" class="voltar botao botao-fantasma">← Voltar ao mapa</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <section class="tela">
+    <main class="tela">
 
-        <header>
-
-            <h1>STRANGER CODE</h1>
-
-            <p class="subtitle">
-                CAPÍTULO UM
-            </p>
-
-        </header>
-
-
-        <a
-            href="../index.html"
-            class="voltar"
-        >
-
-            ← Voltar ao mapa
-
-        </a>
-
-
-        <div class="fase-container">
-
-
-            <div class="missao">
-
-                <span class="numero">
-                    CAPÍTULO UM
-                </span>
-
-
-                <h2>
-                    A Ficha de Onze
-                </h2>
-
-
-                <p>
-Hawkins, 1983.
+        <!-- APRESENTAÇÃO DO CAPÍTULO -->
+        <header class="fase-hero">
+            <img src="../assents/eleven.jpg" alt="Onze">
+            <span class="numero">Capítulo um</span>
+            <h1>A Ficha de Onze</h1>
+            <p class="historia-fase">
+                Hawkins, 1983.
 
 Onze acabou de escapar do Laboratório Nacional.
 
 Para entrar na turma do Mike, ela precisa
 de uma ficha de identidade.
-                </p>
+            </p>
+            <span id="seloConcluido" class="selo-concluido escondida">✓ Capítulo concluído</span>
+        </header>
 
+        <div class="fase-container">
+
+            <!-- MISSÃO -->
+            <section class="missao" aria-label="Missão do capítulo">
+
+                <h2 class="sr-only">Missão do capítulo</h2>
 
                 <h3>
                     SUA MISSÃO
@@ -83,31 +60,16 @@ de uma ficha de identidade.
                     </li>
                 </ul>
 
-
                 <div class="botoes-missao">
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarDica()"
-                    >
-                        💡 Ver dica
+                    <button class="botao-secundario" onclick="mostrarDica()" data-alvo="dica" aria-controls="dica">
+                        Ver dica
                     </button>
-
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarGabarito()"
-                    >
-                        📖 Ver gabarito
+                    <button class="botao-secundario" onclick="mostrarGabarito()" data-alvo="gabarito" aria-controls="gabarito">
+                        Ver gabarito
                     </button>
-
                 </div>
 
-
-                <div
-                    id="dica"
-                    class="caixa-ajuda escondida"
-                >
+                <div id="dica" class="caixa-ajuda escondida">
 
 Você pode começar assim: <br>
 
@@ -116,15 +78,10 @@ let nome = prompt("Qual o nome?"); <br>
 Para a idade:  <br>
 let idade = parseInt(prompt("Qual a idade?")); <br>
 
-Para os dias: Tente utilizar parseFloat para ter uma resposta precisa ou parseInt para uma resposta aproximada 
+Para os dias: Tente utilizar parseFloat para ter uma resposta precisa ou parseInt para uma resposta aproximada
+                    </div>
 
-                </div>
-
-
-                <div
-                    id="gabarito"
-                    class="caixa-ajuda escondida"
-                >
+                <div id="gabarito" class="caixa-ajuda escondida">
 
 let nome = prompt("Qual o nome?"); <br>
 
@@ -137,35 +94,27 @@ document.write("Nome: " + nome); <br>
 document.write("&lt;br&gt;Idade: " + idade); <br>
 
 document.write("&lt;br&gt;Dias: " + dias);
+                    </div>
 
-                </div>
+            </section>
 
-            </div>
-
-
-            <div class="editor">
+            <!-- EDITOR -->
+            <section class="editor" aria-label="Editor de código">
 
                 <div class="editor-topo">
-
-                    <span>
-                        EDITOR.JS
-                    </span>
-
-                    <span>
-                        JAVASCRIPT
-                    </span>
-
+                    <span>EDITOR.JS</span>
+                    <span>JAVASCRIPT</span>
                 </div>
 
-
-                <textarea
+                <div class="area-codigo">
+                    <div id="numerosLinha" class="numeros-linha" aria-hidden="true"></div>
+                    <textarea aria-label="Editor de código" placeholder="// Escreva seu código aqui..."
                     id="codigo"
                     spellcheck="false"
                 ></textarea>
-
+                </div>
 
                 <div class="botoes">
-
                     <button onclick="rodarCodigo()">
                         ▶ Rodar
                     </button>
@@ -182,9 +131,8 @@ document.write("&lt;br&gt;Dias: " + dias);
                     >
                         ↻ Recomeçar código
                     </button>
-
+                    <span class="atalho">Ctrl + Enter para rodar</span>
                 </div>
-
 
                 <div
                     id="mensagem"
@@ -204,21 +152,27 @@ document.write("&lt;br&gt;Dias: " + dias);
                     class="saida"
                 ></div>
 
-            </div>
+            </section>
 
         </div>
 
+        <nav class="nav-fases" aria-label="Navegação entre capítulos">
+            <a href="../mapa.html"><small>← Voltar</small><strong>Mapa de capítulos</strong></a>
+            <a class="proxima" href="fase2.html"><small>Próximo capítulo →</small><strong>O Desafio do Fliperama</strong></a>
+        </nav>
 
-        <footer>
-            Stranger Code • Hawkins, Indiana
-        </footer>
+    </main>
 
-    </section>
-<script src="../js/progresso.js"></script>
+    <footer>
+        Stranger Code • Hawkins, Indiana
+    </footer>
+
+    <script src="../js/progresso.js"></script>
 <script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
 <script src="../js/executor.js"></script>
 <script src="../js/validador.js"></script>
 <script src="../js/fase1.js"></script>
+    <script src="../js/visual.js"></script>
 </body>
 
 </html>

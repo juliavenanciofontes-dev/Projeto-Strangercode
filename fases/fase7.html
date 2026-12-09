@@ -1,73 +1,37 @@
-
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Stranger Code - Batalha Final
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="../style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b10">
+    <title>Stranger Code - Batalha Final</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
-
-<body>
+<body data-fase="7">
 
     <div class="background"></div>
 
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="../index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li class="esconder-mobile"><span>Batalha final • 7 de 7</span></li>
+                <li><a href="../mapa.html" class="voltar botao botao-fantasma">← Voltar ao mapa</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <section class="tela">
+    <main class="tela">
 
-        <header>
-
-            <h1>STRANGER CODE</h1>
-
-            <p class="subtitle">
-                ⚠ BATALHA FINAL
-            </p>
-
-        </header>
-
-
-        <a
-            href="../index.html"
-            class="voltar"
-        >
-            ← Voltar ao mapa
-        </a>
-
-
-        <div class="fase-container">
-
-
-            <div class="missao">
-
-                <span class="numero">
-                    ⚠ BATALHA FINAL
-                </span>
-
-
-                <h2>
-                    Vecna e o Mundo Invertido
-                </h2>
-
-
-                <p>
-
-                    Você chegou ao coração do Mundo Invertido.
+        <!-- APRESENTAÇÃO DO CAPÍTULO -->
+        <header class="fase-hero boss-hero">
+            <img src="../assents/vecna.jpg" alt="Vecna">
+            <span class="numero">Batalha final</span>
+            <h1>Vecna e o Mundo Invertido</h1>
+            <p class="historia-fase">
+                Você chegou ao coração do Mundo Invertido.
 
                     Vecna está mais poderoso do que nunca,
                     e a batalha final começou!
@@ -80,9 +44,16 @@
                     O jogador deverá escolher a força de cada
                     ataque, causar danos ao inimigo e acompanhar
                     o andamento da batalha.
+            </p>
+            <span id="seloConcluido" class="selo-concluido escondida">✓ Capítulo concluído</span>
+        </header>
 
-                </p>
+        <div class="fase-container">
 
+            <!-- MISSÃO -->
+            <section class="missao" aria-label="Missão do capítulo">
+
+                <h2 class="sr-only">Missão do capítulo</h2>
 
                 <h3>SUA MISSÃO</h3>
 
@@ -252,31 +223,16 @@
 
                 </p>
 
-
                 <div class="botoes-missao">
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarDica()"
-                    >
-                        💡 Ver dica
+                    <button class="botao-secundario" onclick="mostrarDica()" data-alvo="dica" aria-controls="dica">
+                        Ver dica
                     </button>
-
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarGabarito()"
-                    >
-                        📖 Ver gabarito
+                    <button class="botao-secundario" onclick="mostrarGabarito()" data-alvo="gabarito" aria-controls="gabarito">
+                        Ver gabarito
                     </button>
-
                 </div>
 
-
-                <div
-                    id="dica"
-                    class="caixa-ajuda escondida"
-                >
+                <div id="dica" class="caixa-ajuda escondida">
 
                     <p>
                         <b>Primeira orientação:</b>
@@ -333,14 +289,9 @@
                         utilizar <code>prompt()</code> para
                         receber o ataque.
                     </p>
+                    </div>
 
-                </div>
-
-
-                <div
-                    id="gabarito"
-                    class="caixa-ajuda escondida"
-                >
+                <div id="gabarito" class="caixa-ajuda escondida">
 
 <pre><code>
 let vidaVecna = 100;
@@ -477,30 +428,21 @@ botaoAtacar.addEventListener(
     }
 );
 </code></pre>
+                    </div>
 
-                </div>
+            </section>
 
-            </div>
-
-
-            <div class="editor">
+            <!-- EDITOR -->
+            <section class="editor" aria-label="Editor de código">
 
                 <div class="editor-topo">
-
-                    <span>
-                        EDITOR.JS
-                    </span>
-
-                    <span>
-                        JAVASCRIPT + HTML
-                    </span>
-
+                    <span>EDITOR.JS</span>
+                    <span>JAVASCRIPT + HTML</span>
                 </div>
 
-
-                
-                
-                <textarea
+                <div class="area-codigo">
+                    <div id="numerosLinha" class="numeros-linha" aria-hidden="true"></div>
+                    <textarea aria-label="Editor de código"
                     id="codigo"
                     spellcheck="false"
                 >&lt;!DOCTYPE html&gt;
@@ -529,12 +471,9 @@ botaoAtacar.addEventListener(
                 &lt;/body&gt;
 
                 &lt;/html&gt;</textarea>
-
-
-
+                </div>
 
                 <div class="botoes">
-
                     <button onclick="rodarCodigo()">
                         ▶ Rodar
                     </button>
@@ -551,9 +490,8 @@ botaoAtacar.addEventListener(
                     >
                         ↻ Recomeçar código
                     </button>
-
+                    <span class="atalho">Ctrl + Enter para rodar</span>
                 </div>
-
 
                 <div
                     id="mensagem"
@@ -571,26 +509,27 @@ botaoAtacar.addEventListener(
                     class="saida"
                 ></div>
 
-            </div>
+            </section>
 
         </div>
 
+        <nav class="nav-fases" aria-label="Navegação entre capítulos">
+            <a href="fase6.html"><small>← Capítulo anterior</small><strong>As Luzes da Joyce</strong></a>
+            <a class="proxima" href="../mapa.html"><small>Fim da jornada →</small><strong>Mapa de capítulos</strong></a>
+        </nav>
 
-        <footer>
+    </main>
 
-            Stranger Code • Mundo Invertido
-
-        </footer>
-
-    </section>
-
+    <footer>
+        Stranger Code • Mundo Invertido
+    </footer>
 
     <script src="../js/progresso.js"></script>
     <script src="https://unpkg.com/acorn@8.15.0/dist/acorn.js"></script>
     <script src="../js/executor7.js"></script>
     <script src="../js/validador7.js"></script>
     <script src="../js/fase7.js"></script>
-
+    <script src="../js/visual.js"></script>
 </body>
 
 </html>

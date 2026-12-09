@@ -1,81 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Stranger Code - Capítulo 3
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="../style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b10">
+    <title>Stranger Code - Capítulo 3</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
-
-<body>
+<body data-fase="3">
 
     <div class="background"></div>
 
+    <nav class="topo" aria-label="Navegação principal">
+        <div class="topo-conteudo">
+            <a href="../index.html" class="marca">STRANGER CODE</a>
+            <ul class="topo-links">
+                <li class="esconder-mobile"><span>Capítulo três • 3 de 7</span></li>
+                <li><a href="../mapa.html" class="voltar botao botao-fantasma">← Voltar ao mapa</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <section class="tela">
+    <main class="tela">
 
-        <header>
-
-            <h1>STRANGER CODE</h1>
-
-            <p class="subtitle">
-                CAPÍTULO TRÊS
-            </p>
-
-        </header>
-
-
-        <a
-            href="../index.html"
-            class="voltar"
-        >
-            ← Voltar ao mapa
-        </a>
-
-
-        <div class="fase-container">
-
-
-            <!-- MISSÃO -->
-
-            <div class="missao">
-
-                <span class="numero">
-                    CAPÍTULO TRÊS
-                </span>
-
-
-                <h2>
-                    O Cálculo do Dano
-                </h2>
-
-
-                <p>
-                    O Demogorgon está se aproximando.
+        <!-- APRESENTAÇÃO DO CAPÍTULO -->
+        <header class="fase-hero">
+            <img src="../assents/dano.jpg" alt="Cena de batalha contra o Demogorgon">
+            <span class="numero">Capítulo três</span>
+            <h1>O Cálculo do Dano</h1>
+            <p class="historia-fase">
+                O Demogorgon está se aproximando.
 
                     Mike precisa calcular quanto dano
                     a equipe consegue causar.
 
                     Para isso, você precisa criar
                     uma função.
-                </p>
+            </p>
+            <span id="seloConcluido" class="selo-concluido escondida">✓ Capítulo concluído</span>
+        </header>
 
+        <div class="fase-container">
+
+            <!-- MISSÃO -->
+            <section class="missao" aria-label="Missão do capítulo">
+
+                <h2 class="sr-only">Missão do capítulo</h2>
 
                 <h3>
                     SUA MISSÃO
@@ -92,33 +64,16 @@
                     obtido.
                 </p>
 
-
                 <div class="botoes-missao">
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarDica()"
-                    >
-                        💡 Ver dica
+                    <button class="botao-secundario" onclick="mostrarDica()" data-alvo="dica" aria-controls="dica">
+                        Ver dica
                     </button>
-
-
-                    <button
-                        class="botao-secundario"
-                        onclick="mostrarGabarito()"
-                    >
-                        📖 Ver gabarito
+                    <button class="botao-secundario" onclick="mostrarGabarito()" data-alvo="gabarito" aria-controls="gabarito">
+                        Ver gabarito
                     </button>
-
                 </div>
 
-
-                <div
-                    id="dica"
-                    class="caixa-ajuda escondida"
-                >
-
-Uma função pode receber parâmetros:
+                <div id="dica" class="caixa-ajuda caixa-codigo escondida">Uma função pode receber parâmetros:
 
 function calcularDano(
     forca,
@@ -127,17 +82,9 @@ function calcularDano(
 
     return forca * multiplicador;
 
-}
+}</div>
 
-                </div>
-
-
-                <div
-                    id="gabarito"
-                    class="caixa-ajuda escondida"
-                >
-
-function calcularDano(
+                <div id="gabarito" class="caixa-ajuda caixa-codigo escondida">function calcularDano(
     forca,
     multiplicador
 ) {
@@ -149,49 +96,36 @@ function calcularDano(
 
 }
 
-
 let resultado =
 calcularDano(
     10,
     2
 );
 
-
 document.write(
     "Dano causado: " +
     resultado
-);
+);</div>
 
-                </div>
-
-            </div>
-
+            </section>
 
             <!-- EDITOR -->
-
-            <div class="editor">
+            <section class="editor" aria-label="Editor de código">
 
                 <div class="editor-topo">
-
-                    <span>
-                        EDITOR.JS
-                    </span>
-
-                    <span>
-                        JAVASCRIPT
-                    </span>
-
+                    <span>EDITOR.JS</span>
+                    <span>JAVASCRIPT</span>
                 </div>
 
-
-                <textarea
+                <div class="area-codigo">
+                    <div id="numerosLinha" class="numeros-linha" aria-hidden="true"></div>
+                    <textarea aria-label="Editor de código" placeholder="// Escreva seu código aqui..."
                     id="codigo"
                     spellcheck="false"
                 ></textarea>
-
+                </div>
 
                 <div class="botoes">
-
                     <button onclick="rodarCodigo()">
                         ▶ Rodar
                     </button>
@@ -208,9 +142,8 @@ document.write(
                     >
                         ↻ Recomeçar código
                     </button>
-
+                    <span class="atalho">Ctrl + Enter para rodar</span>
                 </div>
-
 
                 <div
                     id="mensagem"
@@ -230,19 +163,20 @@ document.write(
                     class="saida"
                 ></div>
 
-            </div>
+            </section>
 
         </div>
 
+        <nav class="nav-fases" aria-label="Navegação entre capítulos">
+            <a href="fase2.html"><small>← Capítulo anterior</small><strong>O Desafio do Fliperama</strong></a>
+            <a class="proxima" href="fase4.html"><small>Próximo capítulo →</small><strong>O Último Confronto</strong></a>
+        </nav>
 
-        <footer>
+    </main>
 
-            Stranger Code • Hawkins, Indiana
-
-        </footer>
-
-    </section>
-
+    <footer>
+        Stranger Code • Hawkins, Indiana
+    </footer>
 
     <script src="../js/progresso.js"></script>
 
@@ -253,7 +187,7 @@ document.write(
     <script src="../js/validador3.js"></script>
 
     <script src="../js/fase3.js"></script>
-
+    <script src="../js/visual.js"></script>
 </body>
 
 </html>
